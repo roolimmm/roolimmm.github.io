@@ -1,21 +1,21 @@
 'use strict';
 
-const form = document.querySelector("[data-form]");
+const contactform = document.querySelector("[data-form]");
 const formSuccessMsg = document.querySelector("[data-form-success]");
 
-form.addEventListener("submit", function (e) {
+contactform.addEventListener("submit", function (e) {
   e.preventDefault();
 
-  const formData = new FormData(form);
+  const formData = new FormData(contactform);
 
-  fetch(form.action, {
+  fetch(contactform.action, {
     method: "POST",
     body: formData,
     headers: { "Accept": "application/json" }
   })
     .then(response => {
       if (response.ok) {
-        form.reset();
+        contactform.reset();
         formSuccessMsg.classList.add("active");
 
         // hide message again after a few seconds
