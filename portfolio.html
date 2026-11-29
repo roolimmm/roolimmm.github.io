@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ryan Lim | Portfolio</title>
+
+    <link rel="shortcut icon" href="./assets/images/webicon-new.png">
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script src="./assets/js/script.js" defer></script>
+    <script src="./assets/js/projects.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <h1>Ryan Lim</h1>
+        </a>
+
+        <nav>
+            <a href="index.html">About</a>
+            <a href="portfolio.html" class="active">Portfolio</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="main-content">
+            <article class="portfolio active" data-page="portfolio">
+                <header>
+                    <h2 class="h2 article-title">Portfolio</h2>
+                </header>
+
+                <section class="projects">
+                    <!-- Desktop category filters -->
+                    <ul class="filter-list">
+                        <li class="filter-item">
+                            <button class="active" data-filter-btn>All</button>
+                        </li>
+
+                        <li class="filter-item">
+                            <button data-filter-btn>Web design</button>
+                        </li>
+
+                        <li class="filter-item">
+                            <button data-filter-btn>Applications</button>
+                        </li>
+
+                        <li class="filter-item">
+                            <button data-filter-btn>Web development</button>
+                        </li>
+                    </ul>
+
+                    <!-- Mobile category dropdown -->
+                    <div class="filter-select-box">
+                        <button class="filter-select" data-select>
+                            <div class="select-value" data-selecct-value>
+                                Select category
+                            </div>
+
+                            <div class="select-icon">
+                                <ion-icon name="chevron-down"></ion-icon>
+                            </div>
+                        </button>
+
+                        <ul class="select-list">
+                            <li class="select-item">
+                                <button data-select-item>All</button>
+                            </li>
+
+                            <li class="select-item">
+                                <button data-select-item>Web design</button>
+                            </li>
+
+                            <li class="select-item">
+                                <button data-select-item>Applications</button>
+                            </li>
+
+                            <li class="select-item">
+                                <button data-select-item>Web development</button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Project list -->
+                    <ul class="project-list">
+
+                        <!-- RyT Bookstore -->
+                        <li class="project-item active"
+                            data-filter-item
+                            data-category="web design">
+
+                            <a href="#" class="project-link" data-project="rytbookstore">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+
+                                    <img
+                                        src="./assets/images/rytbookstore_titlepg.png"
+                                        alt="RyT Bookstore"
+                                        loading="lazy"
+                                    >
+                                </figure>
+
+                                <h3 class="project-title">RyT Bookstore</h3>
+                                <p class="project-category">Web design</p>
+                            </a>
+                        </li>
+
+                        <!-- OutBreak -->
+                        <li class="project-item active"
+                            data-filter-item
+                            data-category="applications">
+
+                            <a href="#" class="project-link" data-project="outbreak">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+
+                                    <img
+                                        src="./assets/images/outbreak_titlepg.png"
+                                        alt="OutBreak"
+                                        loading="lazy"
+                                    >
+                                </figure>
+
+                                <h3 class="project-title">OutBreak</h3>
+                                <p class="project-category">Applications</p>
+                            </a>
+                        </li>
+
+                        <!-- BaHoot! -->
+                        <li class="project-item active"
+                            data-filter-item
+                            data-category="applications">
+
+                            <a href="#" class="project-link" data-project="bahoot">
+                                <figure class="project-img">
+                                    <div class="project-item-icon-box">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </div>
+
+                                    <img
+                                        src="./assets/images/bahoot_titlepg.png"
+                                        alt="BaHoot!"
+                                        loading="lazy"
+                                    >
+                                </figure>
+
+                                <h3 class="project-title">BaHoot!</h3>
+                                <p class="project-category">Applications</p>
+                            </a>
+                        </li>
+
+                    </ul>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <!-- Project modal -->
+    <div class="project-modal" data-modal>
+        <div class="project-modal-overlay" data-modal-close></div>
+
+        <div class="project-modal-content">
+            <button class="project-modal-close-btn" data-modal-close>
+                <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+            <h3 class="modal-title"></h3>
+            <p class="modal-description"></p>
+
+            <div class="modal-gallery"></div>
+        </div>
+    </div>
+
+    <!-- Image lightbox -->
+    <div class="image-lightbox" data-lightbox>
+        <div class="image-lightbox-overlay" data-lightbox-close></div>
+
+        <button class="image-lightbox-close-btn" data-lightbox-close>
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+
+        <img alt="" class="image-lightbox-img">
+    </div>
+
+    <footer class="site-footer">
+        <p>
+            &copy; 2026 Ryan Lim.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>
