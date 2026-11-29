@@ -1588,3 +1588,42 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 
 }
+
+/* -----------------------------------
+   Site Header
+----------------------------------- */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+}
+
+.site-header .logo {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-header .logo h1 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.site-header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+    color: #ffcc70;
+}

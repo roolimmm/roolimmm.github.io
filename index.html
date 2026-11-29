@@ -1,303 +1,172 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ryan Lim</title>
-  <link rel="shortcut icon" href="./assets/images/webicon-new.png" type="image/x-icon">
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ryan Lim | About</title>
+
+    <link rel="shortcut icon" href="./assets/images/webicon-new.png">
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
-  <header class="site-header">
-    <h1 class="logo">Ryan Lim</h1>
-      <nav>
-          <a href="index.html">About</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="contact.html">Contact</a>
-      </nav>
-  </header>
-  
-  <main>
-    <aside class="sidebar" data-sidebar>
-      <div class="sidebar-info">
-        <figure class="avatar-box">
-          <img src="./assets/images/dp.png" alt="Ryan Lim" width="80">
-        </figure>
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <h1>Ryan Lim</h1>
+        </a>
 
-        <div class="info-content">
-          <a href="./assets/resume/Resume_RyanLimJunLe.pdf" download class="title">My Resume</a>
-        </div>
+        <nav>
+            <a href="index.html" class="active">About</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-      </div>
+    <main class="home-main">
 
-      <div class="sidebar-info_more">
-        <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
+        <!-- About me -->
+        <section class="about-section">
+            <div class="about-profile">
+                <img
+                    src="./assets/images/dp.png"
+                    alt="Ryan Lim"
+                    class="profile-image"
+                >
             </div>
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-              <a href="mailto:roolim2002@gmail.com" class="contact-link">roolim2002@gmail.com</a>
+
+            <div class="about-content">
+                <h2 class="h2 article-title">About Me</h2>
+
+                <p>
+                    Hello! I'm a current final year student at Nanyang
+                    Technological University, Singapore.
+                    I thrive on building relationships, and fostering
+                    inclusive environments where individuals feel
+                    valued and empowered.
+                    I aim to contribute towards improving the user
+                    experience, changing the way we go about our
+                    daily lives.
+                </p>
+
+                <div class="about-links">
+                    <a
+                        href="./assets/resume/Resume_RyanLimJunLe.pdf"
+                        class="resume-btn"
+                        download
+                    >
+                        My Resume
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/ryan-lim-229b48265/"
+                        class="social-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                    >
+                        <ion-icon name="logo-linkedin"></ion-icon>
+                    </a>
+
+                    <a
+                        href="mailto:roolim2002@gmail.com"
+                        class="social-link"
+                        aria-label="Email"
+                    >
+                        <ion-icon name="mail-outline"></ion-icon>
+                    </a>
+                </div>
             </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-              <a href="tel:+65 9650 8172" class="contact-link">+65 9650 8172</a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-              <address>Singapore</address>
-            </div>
-          </li>
-        </ul>
-
-        <div class="separator"></div>
-        <ul class="social-list">
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/ryan-lim-229b48265/" class="social-link">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            Hello! I'm a current final year student at Nanyang Technological University, Singapore. 
-            I thrive on building relationships, and fostering inclusive environments where individuals feel valued and empowered. 
-            I aim to contribute towards improving the user experience, changing the way we go about our daily lives.
-          </p>
         </section>
 
-
-        <!--
-          - service
-        -->
-
+        <!-- Areas of interest -->
         <section class="service">
+            <h2 class="h2 service-title">What I'm Doing</h2>
 
-          <h3 class="h3 service-title">What i'm doing</h3>
+            <ul class="service-list">
 
-          <ul class="service-list">
+                <!-- Web design -->
+                <li class="service-item">
+                    <a href="portfolio.html" class="service-link">
+                        <img
+                            src="./assets/images/icon-design.svg"
+                            alt=""
+                            width="60"
+                        >
 
-            <li class="service-item">
+                        <h3 class="service-item-title">
+                            Web Design
+                        </h3>
+                    </a>
+                </li>
 
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
-              </div>
+                <!-- Web development -->
+                <li class="service-item">
+                    <a href="portfolio.html" class="service-link">
+                        <img
+                            src="./assets/images/icon-dev.svg"
+                            alt=""
+                            width="60"
+                        >
 
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web design</h4>
+                        <h3 class="service-item-title">
+                            Web Development
+                        </h3>
+                    </a>
+                </li>
 
-                <p class="service-item-text">
-                  The most modern and high-quality design made at a professional level.
-                </p>
-              </div>
+                <!-- Mobile apps -->
+                <li class="service-item">
+                    <a href="portfolio.html" class="service-link">
+                        <img
+                            src="./assets/images/icon-app.svg"
+                            alt=""
+                            width="60"
+                        >
 
-            </li>
+                        <h3 class="service-item-title">
+                            Mobile Apps
+                        </h3>
+                    </a>
+                </li>
 
-            <li class="service-item">
+                <!-- Photography -->
+                <li class="service-item">
+                    <a href="portfolio.html" class="service-link">
+                        <img
+                            src="./assets/images/icon-photo.svg"
+                            alt=""
+                            width="60"
+                        >
 
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
+                        <h3 class="service-item-title">
+                            Photography
+                        </h3>
+                    </a>
+                </li>
 
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web development</h4>
-
-                <p class="service-item-text">
-                  High-quality development of sites at the professional level.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Mobile apps</h4>
-
-                <p class="service-item-text">
-                  Professional development of applications for iOS and Android.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Photography</h4>
-
-                <p class="service-item-text">
-                  I make high-quality photos of any category at a professional level.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
+            </ul>
         </section>
 
-      </article>
+    </main>
 
+    <footer class="site-footer">
+        <p>
+            &copy; 2026 Ryan Lim.
+            All Rights Reserved.
+        </p>
+    </footer>
 
-
-
-
-      
-      <!--
-        - #PORTFOLIO
-      -->
-
-      
-
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title"></h3>
-
-          <form action="https://formspree.io/f/xykrdang" method="POST" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-          <p class="form-success-msg" data-form-success>Message sent! I'll get back to you soon.</p>
-
-        </section>
-
-        <section class="contact-images">
-          <img src="./assets/images/contact_1.jpg" alt="" loading="lazy">
-          <img src="./assets/images/contact_2.jpg" alt="" loading="lazy">
-        </section>
-
-      </article>
-
-    </div>
-
-  </main>
-
-
-
-
-  <div class="project-modal" data-modal>
-   <div class="project-modal-overlay" data-modal-close></div>
-   <div class="project-modal-content">
-     <button class="project-modal-close-btn" data-modal-close>
-       <ion-icon name="close-outline"></ion-icon>
-     </button>
-
-     <h3 class="modal-title"></h3>
-     <p class="modal-description"></p>
-
-     <div class="modal-gallery"></div>
-   </div>
- </div>
-
-
-
-  
-
- <div class="image-lightbox" data-lightbox>
-    <div class="image-lightbox-overlay" data-lightbox-close></div>
-    <button class="image-lightbox-close-btn" data-lightbox-close>
-      <ion-icon name="close-outline"></ion-icon>
-    </button>
-    <img src="" alt="" class="image-lightbox-img">
-  </div>
-
-
-
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-  <script src="./assets/js/projects.js"></script>
-  <script src="./assets/js/contact.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
 </body>
-
 </html>
