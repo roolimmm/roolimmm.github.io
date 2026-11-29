@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ryan Lim | About</title>
+    <title>Ryan Lim</title>
 
     <link rel="shortcut icon" href="./assets/images/webicon-new.png">
     <link rel="stylesheet" href="./assets/css/style.css">
@@ -15,156 +15,251 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- JavaScript -->
+    <script src="./assets/js/script.js" defer></script>
+    <script src="./assets/js/projects.js" defer></script>
+    <script src="./assets/js/contact.js" defer></script>
 </head>
 
 <body>
     <header class="site-header">
-        <a href="index.html" class="logo">
-            <h1>Ryan Lim</h1>
-        </a>
-
+        <h1 class="logo">Ryan Lim</h1>
         <nav>
-            <a href="index.html" class="active">About</a>
-            <a href="portfolio.html">Portfolio</a>
-            <a href="contact.html">Contact</a>
+            <a href="#about" class="active" data-nav-link aria-current="page">About</a>
+            <a href="#portfolio" data-nav-link>Portfolio</a>
+            <a href="#contact" data-nav-link>Contact</a>
         </nav>
     </header>
 
     <main class="home-main">
-
-        <!-- About me -->
-        <section class="about-section">
+      <article class="about active" id="about" data-page="about">
+          <section class="about-section">
             <div class="about-profile">
-                <img
-                    src="./assets/images/dp.png"
-                    alt="Ryan Lim"
-                    class="profile-image"
-                >
+              <img src="./assets/images/dp.png" alt="Ryan Lim" class="profile-image">
             </div>
 
             <div class="about-content">
-                <h2 class="h2 article-title">About Me</h2>
-
+              <h2 class="h2 article-title">About Me</h2>
                 <p>
-                    Hello! I'm a current final year student at Nanyang
-                    Technological University, Singapore.
-                    I thrive on building relationships, and fostering
-                    inclusive environments where individuals feel
-                    valued and empowered.
-                    I aim to contribute towards improving the user
-                    experience, changing the way we go about our
-                    daily lives.
+                  Hello! I'm a current final year student at Nanyang Technological University, Singapore.
+                  I thrive on building relationships, and fostering inclusive environments where individuals
+                  feel valued and empowered. I aim to contribute towards improving the user experience,
+                  changing the way we go about our daily lives.
                 </p>
-
                 <div class="about-links">
-                    <a
-                        href="./assets/resume/Resume_RyanLimJunLe.pdf"
-                        class="resume-btn"
-                        download
-                    >
-                        My Resume
-                    </a>
+                  <a href="./assets/resume/Resume_RyanLimJunLe.pdf" class="resume-btn" download> My Resume </a>
+                  <a href="https://www.linkedin.com/in/ryan-lim-229b48265/" class="social-link"
+                    target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <ion-icon name="logo-linkedin"></ion-icon>
+                  </a>
 
-                    <a
-                        href="https://www.linkedin.com/in/ryan-lim-229b48265/"
-                        class="social-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="LinkedIn"
-                    >
-                        <ion-icon name="logo-linkedin"></ion-icon>
-                    </a>
-
-                    <a
-                        href="mailto:roolim2002@gmail.com"
-                        class="social-link"
-                        aria-label="Email"
-                    >
-                        <ion-icon name="mail-outline"></ion-icon>
-                    </a>
+                  <a href="mailto:roolim2002@gmail.com" class="social-link" aria-label="Email">
+                    <ion-icon name="mail-outline"></ion-icon>
+                  </a>
                 </div>
             </div>
-        </section>
+          </section>
 
-        <!-- Areas of interest -->
-        <section class="service">
+          
+          <section class="service">
             <h2 class="h2 service-title">What I'm Doing</h2>
 
             <ul class="service-list">
+              <li class="service-item">
+                <a href="#portfolio" class="service-link">
+                  <img src="./assets/images/icon-design.svg" alt="" width="60">
+                  <h3 class="service-item-title">Web Design</h3>
+                </a>
+              </li>
 
-                <!-- Web design -->
-                <li class="service-item">
-                    <a href="portfolio.html" class="service-link">
-                        <img
-                            src="./assets/images/icon-design.svg"
-                            alt=""
-                            width="60"
-                        >
+              <li class="service-item">
+                <a href="#portfolio" class="service-link">
+                  <img src="./assets/images/icon-dev.svg" alt="" width="60">
+                  <h3 class="service-item-title">Web Development</h3>
+                </a>
+              </li>
 
-                        <h3 class="service-item-title">
-                            Web Design
-                        </h3>
-                    </a>
-                </li>
+              <li class="service-item">
+                <a href="#portfolio" class="service-link">
+                  <img src="./assets/images/icon-app.svg" alt="" width="60">
+                  <h3 class="service-item-title">Mobile Apps</h3>
+                </a>
+              </li>
 
-                <!-- Web development -->
-                <li class="service-item">
-                    <a href="portfolio.html" class="service-link">
-                        <img
-                            src="./assets/images/icon-dev.svg"
-                            alt=""
-                            width="60"
-                        >
-
-                        <h3 class="service-item-title">
-                            Web Development
-                        </h3>
-                    </a>
-                </li>
-
-                <!-- Mobile apps -->
-                <li class="service-item">
-                    <a href="portfolio.html" class="service-link">
-                        <img
-                            src="./assets/images/icon-app.svg"
-                            alt=""
-                            width="60"
-                        >
-
-                        <h3 class="service-item-title">
-                            Mobile Apps
-                        </h3>
-                    </a>
-                </li>
-
-                <!-- Photography -->
-                <li class="service-item">
-                    <a href="portfolio.html" class="service-link">
-                        <img
-                            src="./assets/images/icon-photo.svg"
-                            alt=""
-                            width="60"
-                        >
-
-                        <h3 class="service-item-title">
-                            Photography
-                        </h3>
-                    </a>
-                </li>
-
+              <li class="service-item">
+                <a href="#portfolio" class="service-link">
+                  <img src="./assets/images/icon-photo.svg" alt="" width="60">
+                  <h3 class="service-item-title">Photography</h3>
+                </a>
+              </li>
             </ul>
-        </section>
+          </section>
+        </article>
+
+        <article class="portfolio" id="portfolio" data-page="portfolio" hidden>
+            <header>
+                <h2 class="h2 article-title">Portfolio</h2>
+            </header>
+
+            <section class="projects">
+                <!-- Desktop Filter -->
+                <ul class="filter-list">
+                    <li class="filter-item">
+                        <button class="active" data-filter-btn type="button">All</button>
+                    </li>
+                    <li class="filter-item">
+                        <button data-filter-btn type="button">Web design</button>
+                    </li>
+                    <li class="filter-item">
+                        <button data-filter-btn type="button">Applications</button>
+                    </li>
+                    <li class="filter-item">
+                        <button data-filter-btn type="button">Web development</button>
+                    </li>
+                </ul>
+
+                <!-- Mobile Filter -->
+                <div class="filter-select-box">
+                    <button class="filter-select" data-select type="button" aria-expanded="false">
+                        <span class="select-value" data-selecct-value>Select category</span>
+                        <span class="select-icon">
+                            <ion-icon name="chevron-down"></ion-icon>
+                        </span>
+                    </button>
+
+                    <ul class="select-list">
+                        <li class="select-item">
+                            <button data-select-item type="button">All</button>
+                        </li>
+                        <li class="select-item">
+                            <button data-select-item type="button">Web design</button>
+                        </li>
+                        <li class="select-item">
+                            <button data-select-item type="button">Applications</button>
+                        </li>
+                        <li class="select-item">
+                            <button data-select-item type="button">Web development</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Project List -->
+                <ul class="project-list">
+
+                    <!-- RyT Bookstore -->
+                    <li class="project-item active" data-filter-item data-category="web design">
+                        <a href="#portfolio" class="project-link" data-project="rytbookstore">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="./assets/images/rytbookstore_titlepg.png" alt="RyT Bookstore" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">RyT Bookstore</h3>
+                            <p class="project-category">Web design</p>
+                        </a>
+                    </li>
+
+                    <!-- OutBreak -->
+                    <li class="project-item active" data-filter-item data-category="applications">
+                        <a href="#portfolio" class="project-link" data-project="outbreak">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="./assets/images/outbreak_titlepg.png" alt="OutBreak" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">OutBreak</h3>
+                            <p class="project-category">Applications</p>
+                        </a>
+                    </li>
+
+                    <!-- BaHoot! -->
+                    <li class="project-item active" data-filter-item data-category="applications">
+                        <a href="#portfolio" class="project-link" data-project="bahoot">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="./assets/images/bahoot_titlepg.png" alt="BaHoot!" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">BaHoot!</h3>
+                            <p class="project-category">Applications</p>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </article>
+
+
+        <article class="contact" id="contact" data-page="contact" hidden>
+            <header>
+                <h2 class="h2 article-title">Contact</h2>
+            </header>
+
+            <section class="contact-form">
+                <form action="https://formspree.io/f/xykrdang" method="POST" class="form" data-form>
+                    <div class="input-wrapper">
+                        <input type="text" name="fullname" class="form-input"
+                               placeholder="Full name" aria-label="Full name" data-form-input required>
+
+                        <input type="email" name="email" class="form-input"
+                               placeholder="Email address" aria-label="Email address" data-form-input required>
+                    </div>
+
+                    <textarea name="message" class="form-input" placeholder="Your Message"
+                              aria-label="Your Message" data-form-input required></textarea>
+
+                    <button class="form-btn" type="submit" data-form-btn disabled>
+                        <ion-icon name="paper-plane"></ion-icon>
+                        <span>Send Message</span>
+                    </button>
+                </form>
+
+                <p class="form-success-msg" data-form-success>
+                    Message sent! I'll get back to you soon.
+                </p>
+            </section>
+
+            <section class="contact-images">
+                <img src="./assets/images/contact_1.jpg" alt="" loading="lazy">
+                <img src="./assets/images/contact_2.jpg" alt="" loading="lazy">
+            </section>
+        </article>
 
     </main>
 
+    <!-- ==================== PROJECT MODAL ==================== -->
+    <div class="project-modal" data-modal>
+        <div class="project-modal-overlay" data-modal-close></div>
+
+        <div class="project-modal-content">
+            <button class="project-modal-close-btn" data-modal-close type="button" aria-label="Close project">
+                <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+            <h3 class="modal-title"></h3>
+            <p class="modal-description"></p>
+            <div class="modal-gallery"></div>
+        </div>
+    </div>
+
+    <!-- ==================== IMAGE LIGHTBOX ==================== -->
+    <div class="image-lightbox" data-lightbox>
+        <div class="image-lightbox-overlay" data-lightbox-close></div>
+
+        <button class="image-lightbox-close-btn" data-lightbox-close type="button" aria-label="Close image">
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+
+        <img class="image-lightbox-img" alt="">
+    </div>
+
     <footer class="site-footer">
-        <p>
-            &copy; 2026 Ryan Lim.
-            All Rights Reserved.
-        </p>
+        <p>&copy; 2026 Ryan Lim. All Rights Reserved.</p>
     </footer>
 
-    <!-- Ionicons -->
     <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
