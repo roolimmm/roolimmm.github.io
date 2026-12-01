@@ -34,7 +34,7 @@ const projectData = {
     projectcinema: {
         title: "RaZor Theatres",
         description: "RaZor Theatres is a web application for browsing and booking movie tickets. It features a responsive design, a session-based shopping cart, seat selection, and integration with a movie database.",
-        figma: "YOUR_FIGMA_LINK",
+        figma: "https://www.figma.com/proto/Syk8EMHwUzea0lIsAqeD5t/PROJECT-CINEMA?node-id=78-12&p=f&t=ZPws1JLMPTJ6HUNJ-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=78%3A12",
         images: [
             "./assets/images/projectcinema_still1.png",
             "./assets/images/projectcinema_still2.png",
