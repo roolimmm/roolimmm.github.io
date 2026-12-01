@@ -81,7 +81,7 @@ const projectData = {
             "./assets/images/bahoot_still3.png",
             "./assets/images/bahoot_still4.png"
         ]
-    }
+    },
 
     projectcinema: {
         title: "Razor Theatres",
