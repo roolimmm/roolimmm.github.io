@@ -44,13 +44,8 @@ const projectData = {
     },
     sleeploop: {
         title: "SleepLoop",
-        description: "SleepLoop is a mobile app designed to help users track and improve their sleep patterns. It provides insights into sleep quality, duration, and offers personalized recommendations.",
-        images: [
-            "./assets/images/sleeploop_still1.png",
-            "./assets/images/sleeploop_still2.png",
-            "./assets/images/sleeploop_still3.png"
-        ]
-    }
+        description: "SleepLoop is a mobile app designed to help users track and improve their sleep patterns. It provides insights into sleep quality, duration, and offers personalized recommendations. \n Coming Soon.",
+    }  
 };
 
 // Project Modal
