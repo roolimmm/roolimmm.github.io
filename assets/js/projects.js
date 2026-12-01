@@ -1,55 +1,6 @@
 
 "use strict";
 
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterButtons = document.querySelectorAll("[data-filter-btn]");
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-function filterProjects(category) {
-    const normalized = category.trim().toLowerCase();
-
-    filterItems.forEach(item => {
-        const matches = normalized === "all" ||
-            item.dataset.category === normalized;
-
-        item.classList.toggle("active", matches);
-    });
-
-    filterButtons.forEach(button => {
-        const isActive = button.textContent.trim().toLowerCase() === normalized;
-        button.classList.toggle("active", isActive);
-    });
-
-    if (selectValue) {
-        selectValue.textContent = category.trim();
-    }
-}
-
-// Mobile Filter
-if (select && selectValue) {
-    select.addEventListener("click", () => {
-        const isOpen = select.classList.toggle("active");
-        select.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    selectItems.forEach(item => {
-        item.addEventListener("click", () => {
-            filterProjects(item.textContent.trim());
-            select.classList.remove("active");
-            select.setAttribute("aria-expanded", "false");
-        });
-    });
-}
-
-// Desktop Filter
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        filterProjects(button.textContent.trim());
-    });
-});
-
 // Project Data
 const projectData = {
     outbreak: {
@@ -61,7 +12,6 @@ const projectData = {
             "./assets/images/outbreak_still2.png"
         ]
     },
-
     rytbookstore: {
         title: "RyT Bookstore",
         description: "RyT Bookstore is a full-stack e-commerce website built using MySQL for the database and Apache Tomcat as the server environment. The site lets users browse and search for books, add items to a functional shopping cart, and complete purchases through a checkout page.",
@@ -71,7 +21,6 @@ const projectData = {
             "./assets/images/rytbookstore_still3.png"
         ]
     },
-
     bahoot: {
         title: "BaHoot!",
         description: "BaHoot! is a Kahoot-inspired Android mobile app. Users answer 5 trivia questions by selecting from multiple-choice options (A–D), with live statistics and results reflected on a companion web browser dashboard.",
@@ -82,19 +31,18 @@ const projectData = {
             "./assets/images/bahoot_still4.png"
         ]
     },
-
     projectcinema: {
-        title: "Razor Theatres",
-        description: "Razor Theatres is a web application for browsing and booking movie tickets. It features a responsive design, user authentication, and integration with a movie database.",
+        title: "RaZor Theatres",
+        description: "RaZor Theatres is a web application for browsing and booking movie tickets. It features a responsive design, a session-based shopping cart, seat selection, and integration with a movie database.",
+        figma: "YOUR_FIGMA_LINK",
         images: [
             "./assets/images/projectcinema_still1.png",
             "./assets/images/projectcinema_still2.png",
             "./assets/images/projectcinema_still3.png"
         ]
     },
-
     sleeploop: {
-        title:"SleepLoop",
+        title: "SleepLoop",
         description: "SleepLoop is a mobile app designed to help users track and improve their sleep patterns. It provides insights into sleep quality, duration, and offers personalized recommendations.",
         images: [
             "./assets/images/sleeploop_still1.png",
@@ -109,6 +57,7 @@ const modal = document.querySelector("[data-modal]");
 const modalCloseBtns = document.querySelectorAll("[data-modal-close]");
 const modalTitle = document.querySelector(".modal-title");
 const modalDescription = document.querySelector(".modal-description");
+const modalLinks = document.querySelector(".modal-links");
 const modalGallery = document.querySelector(".modal-gallery");
 const projectLinks = document.querySelectorAll(".project-link");
 
@@ -117,13 +66,19 @@ projectLinks.forEach(link => {
     link.addEventListener("click", function (e) {
         e.preventDefault();
 
-        const key = this.dataset.project;
-        const data = projectData[key];
-
+        const data = projectData[this.dataset.project];
         if (!data) return;
 
         modalTitle.textContent = data.title;
         modalDescription.textContent = data.description;
+
+        modalLinks.innerHTML = data.figma
+            ? `<a href="${data.figma}" class="project-external-link" target="_blank" rel="noopener noreferrer">
+                <ion-icon name="logo-figma"></ion-icon>
+                View Figma Prototype
+                <ion-icon name="open-outline"></ion-icon>
+               </a>`
+            : "";
 
         modalGallery.innerHTML = data.images
             .map(src => `<img src="${src}" alt="${data.title}" loading="lazy">`)
