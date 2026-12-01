@@ -45,6 +45,7 @@ const projectData = {
     sleeploop: {
         title: "SleepLoop",
         description: "SleepLoop is a mobile app designed to help users track and improve their sleep patterns. It provides insights into sleep quality, duration, and offers personalized recommendations. \n Coming Soon.",
+        images: []
     }  
 };
 
@@ -76,7 +77,7 @@ projectLinks.forEach(link => {
                </a>`
             : "";
 
-        modalGallery.innerHTML = data.images
+        modalGallery.innerHTML = (data.images || [])
             .map(src => `<img src="${src}" alt="${data.title}" loading="lazy">`)
             .join("");
 
