@@ -308,12 +308,23 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
 }
 .project-modal-close-btn:hover,
 .project-modal-close-btn:focus { background: var(--bg-gradient-yellow-1); }
+.modal-header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 15px;
+    margin-bottom: 15px;
+    padding-right: 40px;
+}
 .modal-title {
     color: var(--white-2);
     font-size: var(--fs-1);
     font-weight: var(--fw-500);
-    margin-bottom: 15px;
-    padding-right: 40px;
+}
+.modal-date {
+    color: var(--orange-yellow-crayola);
+    font-size: var(--fs-7);
+    font-weight: var(--fw-400);
 }
 .modal-description {
     color: var(--light-gray);
@@ -499,7 +510,6 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 /* 9. Responsive layout */
-
 /* Tablet */
 @media (max-width: 1023px) {
     main { margin-top: 24px; }
