@@ -5,6 +5,7 @@
 const projectData = {
     outbreak: {
         title: "OutBreak",
+        date: "Jan 2025 - Mar 2025",
         description: "OutBreak is a horror-inspired game built in Unity, developed as part of a school design project. I designed the layout of the game's map, shaping the environment and spatial flow to build tension and guide player movement, and contributed to parts of the user interface.",
         images: [
             "./assets/images/outbreak_layout.jpg",
@@ -14,6 +15,7 @@ const projectData = {
     },
     rytbookstore: {
         title: "RyT Bookstore",
+        date: "Feb 2025 - Apr 2025",
         description: "RyT Bookstore is a full-stack e-commerce website built using MySQL for the database and Apache Tomcat as the server environment. The site lets users browse and search for books, add items to a functional shopping cart, and complete purchases through a checkout page.",
         images: [
             "./assets/images/rytbookstore_still1.png",
@@ -23,6 +25,7 @@ const projectData = {
     },
     bahoot: {
         title: "BaHoot!",
+        date: "Mar 2025 - May 2025",
         description: "BaHoot! is a Kahoot-inspired Android mobile app. Users answer 5 trivia questions by selecting from multiple-choice options (A–D), with live statistics and results reflected on a companion web browser dashboard.",
         images: [
             "./assets/images/bahoot_still1.png",
@@ -33,6 +36,7 @@ const projectData = {
     },
     projectcinema: {
         title: "RaZor Theatres",
+        date: "Sep 2026 - Nov 2026",
         description: "RaZor Theatres is a full-stack cinema ticket booking website designed to provide a seamless booking experience. Developed using PHP and MySQL, it features a responsive user interface, movie discovery, interactive seat selection, a session-based shopping cart, and booking retrieval.",
         figma: "https://www.figma.com/proto/Syk8EMHwUzea0lIsAqeD5t/PROJECT-CINEMA?node-id=78-12&p=f&t=ZPws1JLMPTJ6HUNJ-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=78%3A12",
         images: [
@@ -44,6 +48,7 @@ const projectData = {
     },
     sleeploop: {
         title: "SleepLoop",
+        date: "Aug 2026 - Present",
         description: "SleepLoop is a mobile app designed to help users track and improve their sleep patterns. It provides insights into sleep quality, duration, and offers personalized recommendations. \n Coming Soon.",
         images: []
     }  
