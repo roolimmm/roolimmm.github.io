@@ -58,6 +58,7 @@ const projectData = {
 const modal = document.querySelector("[data-modal]");
 const modalCloseBtns = document.querySelectorAll("[data-modal-close]");
 const modalTitle = document.querySelector(".modal-title");
+const modalDate = document.querySelector(".modal-date");
 const modalDescription = document.querySelector(".modal-description");
 const modalLinks = document.querySelector(".modal-links");
 const modalGallery = document.querySelector(".modal-gallery");
@@ -73,6 +74,7 @@ projectLinks.forEach(link => {
 
         modalTitle.textContent = data.title;
         modalDescription.textContent = data.description;
+        modalDate.textContent = data.date;
 
         modalLinks.innerHTML = data.figma
             ? `<a href="${data.figma}" class="project-external-link" target="_blank" rel="noopener noreferrer">
