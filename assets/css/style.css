@@ -168,7 +168,7 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
 
 /* What I'm Doing */
 .service-title { margin-bottom: 20px; }
-.service-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
+.service-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
 .service-item {
     background: var(--bg-gradient-jet);
     border: 1px solid var(--jet);
@@ -347,6 +347,7 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     font-weight: var(--fw-300);
     line-height: 1.6;
     margin-bottom: 20px;
+    white-space: pre-line;
 }
 /* External project links */
 .modal-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
@@ -528,7 +529,6 @@ textarea.form-input::-webkit-resizer { display: none; }
 /* Tablet */
 @media (max-width: 1023px) {
     main { margin-top: 24px; }
-    .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -569,10 +569,10 @@ textarea.form-input::-webkit-resizer { display: none; }
     }
     .resume-btn { font-size: var(--fs-6); padding: 10px 16px; }
     .about-links .social-link { font-size: 22px; padding: 6px; }
-    .service-list { gap: 12px; }
-    .service-link { padding: 20px 10px; gap: 12px; }
-    .service-link img { width: 45px; }
-    .service-item-title { font-size: 14px; }
+    .service-list { gap: 10px; }
+    .service-link { padding: 18px 8px; gap: 10px; }
+    .service-link img { width: 36px; }
+    .service-item-title { font-size: 12px; }
     .project-list { gap: 25px; }
     .project-modal-content { padding: 25px; }
     .modal-title { font-size: var(--fs-2); }
@@ -593,7 +593,9 @@ textarea.form-input::-webkit-resizer { display: none; }
 @media (max-width: 480px) {
     .site-header nav { gap: 8px 20px; }
     .site-header nav a { font-size: 14px; }
-    .service-item-title { font-size: 13px; }
+    .service-item-title { font-size: 11px; }
+    .service-link { padding: 15px 6px; }
+    .service-link img { width: 30px; }
     .contact-images { gap: 12px; }
     .contact-images img { aspect-ratio: 1 / 1; }
 }
