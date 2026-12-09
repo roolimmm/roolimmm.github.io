@@ -37,7 +37,7 @@ const projectData = {
     projectcinema: {
         title: "RaZor Theatres",
         date: "Sep 2026 - Nov 2026",
-        description: "RaZor Theatres is a full-stack cinema ticket booking website designed to provide a seamless booking experience. Developed using PHP and MySQL, it features a responsive user interface, movie discovery, interactive seat selection, a session-based shopping cart, and booking retrieval.",
+        description: "RaZor Theatres is a full-stack cinema ticket booking website designed to provide a seamless booking experience. Developed using PHP and MySQL, it features a responsive user interface, movie discovery, interactive seat selection, a session-based shopping cart, and booking retrieval. \n\n The interactive wireframe illustrates the user journey from movie discovery to ticket booking, demonstrating the intended navigation and interactions across screens.",
         figma: "https://www.figma.com/proto/Syk8EMHwUzea0lIsAqeD5t/PROJECT-CINEMA?node-id=78-12&p=f&t=ZPws1JLMPTJ6HUNJ-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=78%3A12",
         images: [
             "./assets/images/razor_still1.png",
@@ -79,7 +79,7 @@ projectLinks.forEach(link => {
         modalLinks.innerHTML = data.figma
             ? `<a href="${data.figma}" class="project-external-link" target="_blank" rel="noopener noreferrer">
                 <ion-icon name="logo-figma"></ion-icon>
-                View Figma Prototype
+                View Wireframe Flow
                 <ion-icon name="open-outline"></ion-icon>
                </a>`
             : "";

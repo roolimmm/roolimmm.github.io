@@ -4,14 +4,21 @@
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 
-function showPage(pageName) {
-    const validPage = Array.from(pages).some(
-        page => page.dataset.page === pageName
-    );
+// Portfolio Categories
+const projectItems = document.querySelectorAll(".project-item");
+const portfolioTitle = document.querySelector("[data-portfolio-title]");
+const viewAllProjects = document.querySelector(".view-all-projects");
 
-    if (!validPage) {
-        pageName = "about";
-    }
+const categoryTitles = {
+    "web-design": "Web Design",
+    "web-development": "Web Development",
+    "mobile-apps": "Mobile Apps"
+};
+
+// Display Selected Page
+function showPage(pageName) {
+    const validPage = Array.from(pages).some(page => page.dataset.page === pageName);
+    if (!validPage) pageName = "about";
 
     pages.forEach(page => {
         const isActive = page.dataset.page === pageName;
@@ -22,21 +29,42 @@ function showPage(pageName) {
     navigationLinks.forEach(link => {
         const isActive = link.getAttribute("href") === `#${pageName}`;
         link.classList.toggle("active", isActive);
-        if (isActive) {
-            link.setAttribute("aria-current", "page");
-        } else {
-            link.removeAttribute("aria-current");
-        }
+
+        if (isActive) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
     });
+}
+
+// Display Selected Project Category
+function showProjects(category) {
+    const validCategory = Object.hasOwn(categoryTitles, category);
+    const selectedCategory = validCategory ? category : "";
+
+    portfolioTitle.textContent = validCategory
+        ? categoryTitles[selectedCategory]
+        : "Portfolio";
+
+    viewAllProjects.hidden = !validCategory;
+
+    projectItems.forEach(item => {
+        const categories = (item.dataset.categories || "").split(" ");
+        item.hidden = selectedCategory !== "" && !categories.includes(selectedCategory);
+    });
+}
+
+// Handle URL Navigation
+function updatePage() {
+    const hash = window.location.hash.slice(1) || "about";
+    const [pageName, category] = hash.split("/");
+
+    showPage(pageName);
+
+    if (pageName === "portfolio") {
+        showProjects(category);
+    }
 
     window.scrollTo(0, 0);
 }
 
-function updatePage() {
-    const pageName = window.location.hash.slice(1) || "about";
-    showPage(pageName);
-}
-
 window.addEventListener("hashchange", updatePage);
-
 updatePage();

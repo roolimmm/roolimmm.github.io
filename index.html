@@ -63,27 +63,21 @@
                 <h2 class="h2 service-title">What I'm Doing</h2>
                 <ul class="service-list">
                     <li class="service-item">
-                        <a href="#portfolio" class="service-link">
+                        <a href="#portfolio/web-design" class="service-link">
                             <img src="./assets/images/icon-design.svg" alt="" width="60">
                             <h3 class="service-item-title">Web Design</h3>
                         </a>
                     </li>
                     <li class="service-item">
-                        <a href="#portfolio" class="service-link">
+                        <a href="#portfolio/web-development" class="service-link">
                             <img src="./assets/images/icon-dev.svg" alt="" width="60">
                             <h3 class="service-item-title">Web Development</h3>
                         </a>
                     </li>
                     <li class="service-item">
-                        <a href="#portfolio" class="service-link">
+                        <a href="#portfolio/mobile-apps" class="service-link">
                             <img src="./assets/images/icon-app.svg" alt="" width="60">
                             <h3 class="service-item-title">Mobile Apps</h3>
-                        </a>
-                    </li>
-                    <li class="service-item">
-                        <a href="#portfolio" class="service-link">
-                            <img src="./assets/images/icon-photo.svg" alt="" width="60">
-                            <h3 class="service-item-title">Photography</h3>
                         </a>
                     </li>
                 </ul>
@@ -92,11 +86,30 @@
 
         <!-- Portfolio Page -->
         <article class="portfolio" id="portfolio" data-page="portfolio" hidden>
-            <header>
-                <h2 class="h2 article-title">Portfolio</h2>
+            <header class="portfolio-header">
+                <h2 class="h2 article-title" data-portfolio-title>Portfolio</h2>
+                <a href="#portfolio" class="view-all-projects" hidden>
+                    <ion-icon name="arrow-back-outline"></ion-icon>
+                    View all projects
+                </a>
             </header>
+
             <section class="projects">
                 <ul class="project-list">
+                    <!-- Razor Theatres -->
+                    <li class="project-item" data-categories="web-design web-development">
+                        <a href="#portfolio" class="project-link" data-project="projectcinema">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="./assets/images/razor_titlepg.png" alt="Razor Theatres" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">Razor Theatres</h3>
+                            <p class="project-category">Web Design and Development</p>
+                        </a>
+                    </li>
+
                     <!-- RyT Bookstore -->
                     <li class="project-item">
                         <a href="#portfolio" class="project-link" data-project="rytbookstore">
@@ -112,7 +125,7 @@
                     </li>
 
                     <!-- OutBreak -->
-                    <li class="project-item">
+                    <li class="project-item" data-categories="web-development">
                         <a href="#portfolio" class="project-link" data-project="outbreak">
                             <figure class="project-img">
                                 <div class="project-item-icon-box">
@@ -126,7 +139,7 @@
                     </li>
 
                     <!-- BaHoot! -->
-                    <li class="project-item">
+                    <li class="project-item" data-categories="mobile-app">
                         <a href="#portfolio" class="project-link" data-project="bahoot">
                             <figure class="project-img">
                                 <div class="project-item-icon-box">
@@ -139,22 +152,8 @@
                         </a>
                     </li>
 
-                    <!-- Razor Theatres -->
-                    <li class="project-item">
-                        <a href="#portfolio" class="project-link" data-project="projectcinema">
-                            <figure class="project-img">
-                                <div class="project-item-icon-box">
-                                    <ion-icon name="eye-outline"></ion-icon>
-                                </div>
-                                <img src="./assets/images/razor_titlepg.png" alt="Razor Theatres" loading="lazy">
-                            </figure>
-                            <h3 class="project-title">Razor Theatres</h3>
-                            <p class="project-category">Web Design and Development</p>
-                        </a>
-                    </li>
-
                     <!-- SleepLoop -->
-                    <li class="project-item">
+                    <li class="project-item" data-categories="mobile-app">
                         <a href="#portfolio" class="project-link" data-project="sleeploop">
                             <figure class="project-img">
                                 <div class="project-item-icon-box">
