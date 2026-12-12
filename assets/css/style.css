@@ -166,7 +166,7 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
 .resume-btn:hover { background: var(--onyx); }
 .about-links .social-link { color: var(--orange-yellow-crayola); font-size: 24px; padding: 10px; }
 
-/* What I'm Doing */
+/* What I Do */
 .service-title { margin-bottom: 20px; }
 .service-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
 .service-item {
@@ -187,6 +187,11 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     text-align: center;
 }
 .service-link img { width: clamp(40px, 6vw, 60px); }
+.service-icon {
+    font-size: clamp(40px, 6vw, 60px);
+    color: var(--orange-yellow-crayola);
+    --ionicon-stroke-width: 24px;
+}
 .service-item-title { font-size: clamp(13px, 2vw, 17px); font-weight: var(--fw-500); overflow-wrap: anywhere; }
 .service-link:hover .service-item-title { color: var(--orange-yellow-crayola); }
 @media (hover: hover) { .service-item:hover { transform: translateY(-4px); } }
@@ -423,7 +428,8 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     font-weight: var(--fw-400);
     transition: var(--transition-1);
 }
-.project-external-link ion-icon { font-size: 18px; flex-shrink: 0; }
+.project-external-link ion-icon,
+.design-process-btn ion-icon { font-size: 18px; flex-shrink: 0; }
 .project-external-link:hover,
 .design-process-btn:hover { background: var(--onyx); border-color: var(--orange-yellow-crayola); }
 .design-process-btn { margin-left: auto; }
@@ -658,6 +664,7 @@ textarea.form-input::-webkit-resizer { display: none; }
     .service-list { gap: 10px; }
     .service-link { padding: 18px 8px; gap: 10px; }
     .service-link img { width: 36px; }
+    .service-icon { font-size: 36px; }
     .service-item-title { font-size: 12px; }
     .project-list { gap: 25px; }
     .project-modal-content { padding: 25px; }
@@ -683,6 +690,7 @@ textarea.form-input::-webkit-resizer { display: none; }
     .service-item-title { font-size: 11px; }
     .service-link { padding: 15px 6px; }
     .service-link img { width: 30px; }
+    .service-icon { font-size: 30px; }
     .contact-images { gap: 12px; }
     .contact-images img { aspect-ratio: 1 / 1; }
     .modal-actions { align-items: stretch; }

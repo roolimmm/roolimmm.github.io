@@ -10,9 +10,9 @@ const portfolioTitle = document.querySelector("[data-portfolio-title]");
 const viewAllProjects = document.querySelector(".view-all-projects");
 
 const categoryTitles = {
-    "web-design": "Web Design",
-    "web-development": "Web Development",
-    "mobile-apps": "Mobile Apps"
+    "ui-ux-design": "UI/UX Design",
+    "product-design": "Product Design",
+    "software-development": "Software Development"
 };
 
 // Display Selected Page
