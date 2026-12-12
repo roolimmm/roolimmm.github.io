@@ -116,3 +116,234 @@ const projectData = {
         ]
     }
 };
+
+// 2. Project Modal Elements
+const modal = document.querySelector("[data-modal]");
+const modalCloseBtns = document.querySelectorAll("[data-modal-close]");
+const modalContent = document.querySelector(".project-modal-content");
+const modalHeader = document.querySelector(".modal-header");
+
+const modalTitle = document.querySelector(".modal-title");
+const modalDate = document.querySelector(".modal-date");
+const modalDescription = document.querySelector(".modal-description");
+const modalLinks = document.querySelector(".modal-links");
+const modalGallery = document.querySelector(".modal-gallery");
+
+const projectLinks = document.querySelectorAll(".project-link");
+
+// Design Process Elements
+const modalTrack = document.querySelector(".modal-track");
+const modalOverview = document.querySelector(".modal-overview");
+const modalProcess = document.querySelector(".modal-process");
+const designProcessBtn = document.querySelector(".design-process-btn");
+const processBackBtn = document.querySelector(".process-back-btn");
+const processSections = document.querySelector(".process-sections");
+
+let activeProjectLink = null;
+let hasDesignProcess = false;
+
+// 3. Helper Function
+function createElement(tag, className, content) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (content !== undefined) element.textContent = content;
+
+    return element;
+}
+
+// 4. Design Process Content
+function renderDesignProcess(data) {
+    processSections.replaceChildren();
+
+    if (!data || !data.sections) return;
+
+    data.sections.forEach((section, index) => {
+        const sectionBlock = createElement("section", "process-section");
+        const sectionNumber = createElement("span", "process-number", String(index + 1).padStart(2, "0"));
+        const sectionTitle = createElement("h5", "", section.title);
+        const sectionDescription = createElement("p", "", section.description);
+
+        sectionBlock.append(sectionNumber, sectionTitle, sectionDescription);
+
+        // Optional Design Process Images
+        if (section.images && section.images.length > 0) {
+            const imageContainer = createElement("div", "process-images");
+
+            section.images.forEach(src => {
+                const image = document.createElement("img");
+
+                image.alt = section.title;
+                image.loading = "lazy";
+
+                image.addEventListener("error", () => {
+                    image.remove();
+                    if (!imageContainer.children.length) imageContainer.remove();
+                }, { once: true });
+
+                image.src = src;
+                imageContainer.appendChild(image);
+            });
+
+            sectionBlock.appendChild(imageContainer);
+        }
+
+        processSections.appendChild(sectionBlock);
+    });
+}
+
+// 5. Modal Screen Navigation
+function showModalScreen(showProcess, moveFocus = true) {
+    showProcess = showProcess && hasDesignProcess;
+
+    modalTrack.classList.toggle("show-process", showProcess);
+
+    modalOverview.inert = showProcess;
+    modalProcess.inert = !showProcess;
+
+    modalOverview.setAttribute("aria-hidden", String(showProcess));
+    modalProcess.setAttribute("aria-hidden", String(!showProcess));
+
+    if (showProcess) modalProcess.scrollTop = 0;
+
+    if (moveFocus) {
+        const target = showProcess ? processBackBtn : designProcessBtn;
+        target.focus({ preventScroll: true });
+    }
+}
+
+designProcessBtn.addEventListener("click", () => {
+    showModalScreen(true);
+});
+
+processBackBtn.addEventListener("click", () => {
+    showModalScreen(false);
+});
+
+// 6. Modal Height
+function updateModalHeight() {
+    modalTrack.style.height = "auto";
+
+    const contentStyle = getComputedStyle(modalContent);
+    const headerStyle = getComputedStyle(modalHeader);
+
+    const availableHeight =
+        parseFloat(contentStyle.maxHeight) -
+        parseFloat(contentStyle.paddingTop) -
+        parseFloat(contentStyle.paddingBottom) -
+        modalHeader.offsetHeight -
+        parseFloat(headerStyle.marginBottom) - 2;
+
+    const panelHeight = Math.min(
+        modalOverview.scrollHeight,
+        Math.max(100, availableHeight)
+    );
+
+    modalTrack.style.height = `${panelHeight}px`;
+}
+
+window.addEventListener("resize", () => {
+    if (modal.classList.contains("active")) updateModalHeight();
+});
+
+// 7. Open Project Modal
+projectLinks.forEach(link => {
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const project = this.dataset.project;
+        const data = projectData[project];
+
+        if (!data) return;
+
+        activeProjectLink = this;
+
+        // Project Information
+        modalTitle.textContent = data.title;
+        modalDate.textContent = data.date;
+        modalDescription.textContent = data.description;
+
+        // External Figma Link
+        modalLinks.innerHTML = "";
+
+        if (data.figma) {
+            modalLinks.innerHTML = `
+                <a href="${data.figma}" class="project-external-link" target="_blank" rel="noopener noreferrer">
+                    <ion-icon name="logo-figma"></ion-icon>
+                    View Wireframe Flow
+                    <ion-icon name="open-outline"></ion-icon>
+                </a>
+            `;
+        }
+
+        // Project Image Gallery
+        modalGallery.innerHTML = (data.images || [])
+            .map(src => `<img src="${src}" alt="${data.title}" loading="lazy">`)
+            .join("");
+
+        // Design Process Availability
+        hasDesignProcess = Boolean(data.designProcess?.sections?.length);
+
+        designProcessBtn.hidden = !hasDesignProcess;
+        modalProcess.hidden = !hasDesignProcess;
+
+        renderDesignProcess(data.designProcess);
+
+        // Reset to Overview
+        showModalScreen(false, false);
+
+        // Open Modal
+        modal.classList.add("active");
+        updateModalHeight();
+
+        // Reset Scroll Positions
+        modalOverview.scrollTop = 0;
+        modalProcess.scrollTop = 0;
+        modalGallery.scrollLeft = 0;
+
+        modal.querySelector(".project-modal-close-btn").focus();
+    });
+});
+
+// 8. Close Project Modal
+function closeModal() {
+    modal.classList.remove("active");
+    showModalScreen(false, false);
+    activeProjectLink?.focus({ preventScroll: true });
+}
+
+modalCloseBtns.forEach(button => {
+    button.addEventListener("click", closeModal);
+});
+
+// 9. Image Lightbox
+const lightbox = document.querySelector("[data-lightbox]");
+const lightboxImg = document.querySelector(".image-lightbox-img");
+const lightboxCloseBtns = document.querySelectorAll("[data-lightbox-close]");
+
+modalContent.addEventListener("click", event => {
+    if (event.target.matches(".modal-gallery img, .process-images img")) {
+        lightboxImg.src = event.target.src;
+        lightboxImg.alt = event.target.alt;
+        lightbox.classList.add("active");
+    }
+});
+
+function closeLightbox() {
+    lightbox.classList.remove("active");
+}
+
+lightboxCloseBtns.forEach(button => {
+    button.addEventListener("click", closeLightbox);
+});
+
+// 10. Keyboard Controls
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        if (lightbox.classList.contains("active")) {
+            closeLightbox();
+        } else if (modal.classList.contains("active")) {
+            closeModal();
+        }
+    }
+});
