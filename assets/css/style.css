@@ -311,6 +311,14 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     padding: 30px;
     z-index: 1;
 }
+/* Expanded Tacto Design Process */
+.project-modal-content[data-project="pendesign"] {
+    transition: max-width 300ms ease;
+}
+.project-modal-content[data-project="pendesign"].expanded {
+    max-width: 1000px;
+}
+
 .project-modal-close-btn {
     position: absolute;
     top: 15px;
@@ -368,6 +376,21 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     -ms-overflow-style: none;
 }
 .modal-panel::-webkit-scrollbar { display: none; }
+/* Tacto Design Process scrollbar */
+.project-modal-content[data-project="pendesign"] .modal-process {
+    scrollbar-width: thin;
+    scrollbar-color: var(--vegas-gold) transparent;
+}
+
+.project-modal-content[data-project="pendesign"] .modal-process::-webkit-scrollbar {
+    display: block;
+    width: 4px;
+}
+
+.project-modal-content[data-project="pendesign"] .modal-process::-webkit-scrollbar-thumb {
+    background: var(--vegas-gold);
+    border-radius: 5px;
+}
 
 /* Project overview */
 .modal-description {
@@ -469,6 +492,21 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     object-fit: contain;
     border-radius: 12px;
     cursor: zoom-in;
+}
+
+/* Tacto poster layout */
+.project-modal-content[data-project="pendesign"] .process-images {
+    align-items: center;
+    gap: 20px;
+}
+
+.project-modal-content[data-project="pendesign"] .process-images img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 65vh;
+    max-height: 65dvh;
+    object-fit: contain;
 }
 
 /* 7. Image lightbox */

@@ -58,7 +58,7 @@ const projectData = {
                 },
                 {
                     title: "Product Analysis",
-                    description: "Conventional ballpoint pens were examined through syntactic, pragmatic and semantic analyses to identify opportunities for improvement in their physical form, functionality and perceived qualities.\n\nThese findings informed the development of a new design that balances comfort, practicality and visual identity.",
+                    description: "Conventional ballpoint pens were examined through syntactic, pragmatic and semantic analyses to identify opportunities for improvement in their physical form, functionality and perceived qualities.\n\nThese findings informed the development of a new design that balances comfort, practicality and visual identity."
                 },
                 {
                     title: "Design Development",
@@ -75,13 +75,6 @@ const projectData = {
                 }
             ]
         }
-    },
-
-    mllm: {
-        title: "Crowd-Aware Spatial Navigation with Tool-Augmented MLLMs",
-        date: "Sep 2026 - Nov 2026",
-        description: "A Multimodal Large Language Model project exploring how crowd information can support more accessible and context-aware navigation in urban environments.\n\nThe proposed system integrates crowd estimation, route planning and multimodal language models to generate navigation guidance that considers crowd concentration and individual mobility needs. The project also explores the importance of reliable AI-generated guidance and user confirmation in safety-sensitive situations.",
-        images: []
     },
 
     rytbookstore: {
@@ -199,6 +192,7 @@ function showModalScreen(showProcess, moveFocus = true) {
     showProcess = showProcess && hasDesignProcess;
 
     modalTrack.classList.toggle("show-process", showProcess);
+    modalContent.classList.toggle("expanded", showProcess);
 
     modalOverview.inert = showProcess;
     modalProcess.inert = !showProcess;
@@ -207,6 +201,10 @@ function showModalScreen(showProcess, moveFocus = true) {
     modalProcess.setAttribute("aria-hidden", String(!showProcess));
 
     if (showProcess) modalProcess.scrollTop = 0;
+
+    if (modal.classList.contains("active")) {
+        updateModalHeight();
+    }
 
     if (moveFocus) {
         const target = showProcess ? processBackBtn : designProcessBtn;
@@ -236,16 +234,27 @@ function updateModalHeight() {
         modalHeader.offsetHeight -
         parseFloat(headerStyle.marginBottom) - 2;
 
-    const panelHeight = Math.min(
-        modalOverview.scrollHeight,
-        Math.max(100, availableHeight)
-    );
+    const isProcess = modalTrack.classList.contains("show-process");
 
-    modalTrack.style.height = `${panelHeight}px`;
+    const panelHeight = isProcess
+        ? availableHeight
+        : Math.min(modalOverview.scrollHeight, availableHeight);
+
+    modalTrack.style.height = `${Math.max(0, panelHeight)}px`;
 }
 
 window.addEventListener("resize", () => {
     if (modal.classList.contains("active")) updateModalHeight();
+});
+
+modalContent.addEventListener("transitionend", event => {
+    if (
+        modal.classList.contains("active") &&
+        event.target === modalContent &&
+        event.propertyName === "max-width"
+    ) {
+        updateModalHeight();
+    }
 });
 
 // 7. Open Project Modal
@@ -257,6 +266,9 @@ projectLinks.forEach(link => {
         const data = projectData[project];
 
         if (!data) return;
+
+        // Identify Current Project for Project-Specific Styling
+        modalContent.dataset.project = project;
 
         activeProjectLink = this;
 
@@ -303,7 +315,7 @@ projectLinks.forEach(link => {
         modalProcess.scrollTop = 0;
         modalGallery.scrollLeft = 0;
 
-        modal.querySelector(".project-modal-close-btn").focus();
+        modal.querySelector(".project-modal-close-btn").focus({ preventScroll: true });
     });
 });
 
@@ -311,6 +323,7 @@ projectLinks.forEach(link => {
 function closeModal() {
     modal.classList.remove("active");
     showModalScreen(false, false);
+    delete modalContent.dataset.project;
     activeProjectLink?.focus({ preventScroll: true });
 }
 
