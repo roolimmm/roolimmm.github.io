@@ -15,6 +15,8 @@ const categoryTitles = {
     "software-development": "Software Development"
 };
 
+let currentPage = "";
+
 // Display Selected Page
 function showPage(pageName) {
     const validPage = Array.from(pages).some(page => page.dataset.page === pageName);
@@ -55,16 +57,38 @@ function showProjects(category) {
 // Handle URL Navigation
 function updatePage() {
     const hash = window.location.hash.slice(1) || "about";
-    const [pageName, category] = hash.split("/");
+    const [requestedPage, category] = hash.split("/");
 
-    showPage(pageName);
+    const pageName = Array.from(pages).some(page => page.dataset.page === requestedPage)
+        ? requestedPage
+        : "about";
+
+    const pageChanged = currentPage !== pageName;
+
+    if (pageChanged) {
+        showPage(pageName);
+        currentPage = pageName;
+    }
 
     if (pageName === "portfolio") {
         showProjects(category);
     }
 
-    window.scrollTo(0, 0);
+    if (pageChanged) {
+        window.scrollTo(0, 0);
+    }
 }
 
+// View All Projects
+viewAllProjects.addEventListener("click", event => {
+    event.preventDefault();
+
+    window.history.pushState(null, "", "#portfolio");
+    updatePage();
+});
+
+// Navigation Events
 window.addEventListener("hashchange", updatePage);
+window.addEventListener("popstate", updatePage);
+
 updatePage();

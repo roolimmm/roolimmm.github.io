@@ -48,11 +48,35 @@ const projectData = {
         title: "tacto Gel Pen",
         date: "Sep 2026 - Nov 2026",
         description: "An ergonomic ballpoint pen designed for individuals who write frequently, particularly students and working adults. The design explores how the form of an everyday writing instrument can improve comfort, functionality and the overall writing experience.\n\nDeveloped using Autodesk Inventor and visualised in KeyShot, the pen features a triangular grip, contoured surfaces and a streamlined barrel.",
-        images: []
+        images: [],
+
+        designProcess: {
+            sections: [
+                {
+                    title: "Design Brief",
+                    description: "The project brief was to identify an existing product and explore opportunities to improve its design. I chose to redesign an everyday ballpoint pen, focusing on enhancing the writing experience for frequent writers, particularly students and working adults."
+                },
+                {
+                    title: "Product Analysis",
+                    description: "Conventional ballpoint pens were examined through syntactic, pragmatic and semantic analyses to identify opportunities for improvement in their physical form, functionality and perceived qualities.\n\nThese findings informed the development of a new design that balances comfort, practicality and visual identity.",
+                    images: []
+                },
+                {
+                    title: "Design Development",
+                    description: "The selected concept was developed through 3D modelling in Autodesk Inventor. Multiple iterations were explored to refine the triangular grip, concave finger surfaces, barrel geometry and internal assembly.\n\nParticular attention was given to creating a cohesive form while balancing ergonomic considerations, aesthetics and functionality.",
+                    images: []
+                },
+                {
+                    title: "Final Design",
+                    description: "Tacto is designed as a dependable everyday writing companion. Its triangular grip and contoured surfaces aim to provide a comfortable and stable hold during extended writing sessions, while its threaded mechanism allows for straightforward disassembly and refill replacement.\n\nThe final design was visualised using KeyShot.",
+                    images: []
+                }
+            ]
+        }
     },
 
     mllm: {
-        title: "Crowd-Aware Spatial Navigation with Tool-Augmented Multimodal Large Language Models",
+        title: "Crowd-Aware Spatial Navigation with Tool-Augmented MLLMs",
         date: "Sep 2026 - Nov 2026",
         description: "A Multimodal Large Language Model project exploring how crowd information can support more accessible and context-aware navigation in urban environments.\n\nThe proposed system integrates crowd estimation, route planning and multimodal language models to generate navigation guidance that considers crowd concentration and individual mobility needs. The project also explores the importance of reliable AI-generated guidance and user confirmation in safety-sensitive situations.",
         images: []
