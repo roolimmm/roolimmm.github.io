@@ -59,7 +59,6 @@ const projectData = {
                 {
                     title: "Product Analysis",
                     description: "Conventional ballpoint pens were examined through syntactic, pragmatic and semantic analyses to identify opportunities for improvement in their physical form, functionality and perceived qualities.\n\nThese findings informed the development of a new design that balances comfort, practicality and visual identity.",
-                    images: []
                 },
                 {
                     title: "Design Development",
@@ -69,7 +68,10 @@ const projectData = {
                 {
                     title: "Final Design",
                     description: "Tacto is designed as a dependable everyday writing companion. Its triangular grip and contoured surfaces aim to provide a comfortable and stable hold during extended writing sessions, while its threaded mechanism allows for straightforward disassembly and refill replacement.\n\nThe final design was visualised using KeyShot.",
-                    images: []
+                    images: [
+                        "./assets/images/tacto_still1.png",
+                        "./assets/images/tacto_still2.png"
+                    ]
                 }
             ]
         }
