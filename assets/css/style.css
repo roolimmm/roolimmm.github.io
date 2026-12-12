@@ -131,7 +131,7 @@ article {
 }
 .site-footer { padding: 24px 16px; text-align: center; color: var(--light-gray-70); font-size: 13px; }
 
-/* Page navigation: only the selected article is visible. */
+/* Page navigation */
 .home-main > article { display: none; margin-bottom: 0; }
 .home-main > article.active { display: block; animation: pageFade 0.3s ease; }
 @keyframes pageFade { from { opacity: 0; } to { opacity: 1; } }
@@ -311,13 +311,11 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     padding: 30px;
     z-index: 1;
 }
-/* Expanded Tacto Design Process */
-.project-modal-content[data-project="pendesign"] {
-    transition: max-width 300ms ease;
-}
-.project-modal-content[data-project="pendesign"].expanded {
-    max-width: 1000px;
-}
+
+/* Project-specific modal dimensions */
+.project-modal-content[data-project="pendesign"] { transition: max-width 300ms ease; }
+.project-modal-content[data-project="pendesign"].expanded { max-width: 1000px; }
+.project-modal-content[data-project="sleeploop"] { max-width: 850px; }
 
 .project-modal-close-btn {
     position: absolute;
@@ -376,18 +374,20 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     -ms-overflow-style: none;
 }
 .modal-panel::-webkit-scrollbar { display: none; }
-/* Tacto Design Process scrollbar */
-.project-modal-content[data-project="pendesign"] .modal-process {
+
+/* Tacto and SleepLoop scrollbars */
+.project-modal-content[data-project="pendesign"] .modal-process,
+.project-modal-content[data-project="sleeploop"] .modal-overview {
     scrollbar-width: thin;
     scrollbar-color: var(--vegas-gold) transparent;
 }
-
-.project-modal-content[data-project="pendesign"] .modal-process::-webkit-scrollbar {
+.project-modal-content[data-project="pendesign"] .modal-process::-webkit-scrollbar,
+.project-modal-content[data-project="sleeploop"] .modal-overview::-webkit-scrollbar {
     display: block;
     width: 4px;
 }
-
-.project-modal-content[data-project="pendesign"] .modal-process::-webkit-scrollbar-thumb {
+.project-modal-content[data-project="pendesign"] .modal-process::-webkit-scrollbar-thumb,
+.project-modal-content[data-project="sleeploop"] .modal-overview::-webkit-scrollbar-thumb {
     background: var(--vegas-gold);
     border-radius: 5px;
 }
@@ -400,6 +400,28 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     line-height: 1.6;
     margin-bottom: 20px;
     white-space: pre-line;
+}
+
+/* Project video */
+.modal-video { margin-bottom: 15px; }
+.modal-video:empty { display: none; }
+.modal-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 50vh;
+    max-height: 50dvh;
+    object-fit: contain;
+    background: #000;
+    border-radius: 14px;
+    border: 1px solid var(--jet);
+}
+.video-caption {
+    color: var(--light-gray-70);
+    font-size: var(--fs-7);
+    font-weight: var(--fw-300);
+    text-align: center;
+    margin-top: 10px;
 }
 
 /* Project image gallery */
@@ -494,18 +516,19 @@ article.about { padding: 0; background: transparent; border: none; box-shadow: n
     cursor: zoom-in;
 }
 
-/* Tacto poster layout */
-.project-modal-content[data-project="pendesign"] .process-images {
+/* Side-by-side poster layout */
+.process-images.side-by-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    gap: 20px;
+    justify-items: center;
+    gap: 15px;
 }
-
-.project-modal-content[data-project="pendesign"] .process-images img {
+.process-images.side-by-side img {
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: 65vh;
-    max-height: 65dvh;
+    max-height: var(--poster-max-height, 55vh);
     object-fit: contain;
 }
 
@@ -707,6 +730,14 @@ textarea.form-input::-webkit-resizer { display: none; }
     .project-modal-content { padding: 25px; }
     .modal-title { font-size: var(--fs-2); }
     .process-title { font-size: var(--fs-2); }
+
+    /* Mobile project layouts */
+    .project-modal-content[data-project="pendesign"].expanded { max-width: 100%; padding: 20px; }
+    .project-modal-content[data-project="sleeploop"] { max-width: 100%; padding: 20px; }
+    .process-images.side-by-side { grid-template-columns: 1fr; gap: 15px; }
+    .modal-video video { border-radius: 10px; }
+    .video-caption { font-size: var(--fs-8); }
+
     .input-wrapper { grid-template-columns: 1fr; gap: 15px; }
     .form-btn { width: 100%; }
 }
