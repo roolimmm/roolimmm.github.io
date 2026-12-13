@@ -54,7 +54,7 @@ const projectData = {
                 {
                     title: "Product Analysis",
                     description: "Conventional ballpoint pens were examined through syntactic, pragmatic and semantic analyses to identify opportunities for improvement in their physical form, functionality and perceived qualities.\n\nThese findings informed the development of a new design that balances comfort, practicality and visual identity.",
-                    images: ["./assets/images/tacto_blueprint.jpg"]
+                    images: ["./assets/images/tacto_sketch.jpg"]
                 },
                 {
                     title: "Design Development",
