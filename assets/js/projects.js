@@ -54,11 +54,11 @@ const projectData = {
                 {
                     title: "Product Analysis",
                     description: "Conventional ballpoint pens were examined through syntactic, pragmatic and semantic analyses to identify opportunities for improvement in their physical form, functionality and perceived qualities.\n\nThese findings informed the development of a new design that balances comfort, practicality and visual identity."
+                    images: ["./assets/images/tacto_blueprint.jpg"]
                 },
                 {
                     title: "Design Development",
                     description: "The selected concept was developed through 3D modelling in Autodesk Inventor. Multiple iterations were explored to refine the triangular grip, concave finger surfaces, barrel geometry and internal assembly.\n\nParticular attention was given to creating a cohesive form while balancing ergonomic considerations, aesthetics and functionality.",
-                    images: []
                 },
                 {
                     title: "Final Design",
