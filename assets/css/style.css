@@ -188,7 +188,6 @@ article.portfolio { background: transparent; border: none; border-radius: 0; pad
 .intro-heading span { color: var(--orange-yellow-crayola); }
 
 /* Selected work and project grid */
-.selected-work-title { font-size: 20px; font-weight: var(--fw-500); margin-bottom: 24px; }
 .portfolio-header {
     display: flex;
     justify-content: space-between;
