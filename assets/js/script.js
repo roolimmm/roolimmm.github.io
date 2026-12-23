@@ -48,6 +48,7 @@ function showProjects(category) {
         ? categoryTitles[selectedCategory]
         : "Selected Work";
 
+    portfolioTitle.hidden = !validCategory;
     portfolioIntro.hidden = validCategory;
     viewAllProjects.hidden = !validCategory;
 
