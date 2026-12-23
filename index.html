@@ -22,72 +22,25 @@
     <header class="site-header">
         <h1 class="logo">Ryan Lim</h1>
         <nav>
-            <a href="#about" class="active" data-nav-link aria-current="page">About</a>
-            <a href="#portfolio" data-nav-link>Portfolio</a>
+            <a href="#portfolio" class="active" data-nav-link aria-current="page">Work</a>
+            <a href="#about" data-nav-link>About</a>
             <a href="#contact" data-nav-link>Contact</a>
         </nav>
     </header>
 
     <main class="home-main">
-        <!-- About Page -->
-        <article class="about active" id="about" data-page="about">
-            <section class="about-section">
-                <div class="about-profile">
-                    <img src="./assets/images/dp.png" alt="Ryan Lim" class="profile-image">
-                </div>
-                <div class="about-content">
-                    <h2 class="h2 article-title">About Me</h2>
-                    <p>
-                        Hello! I'm a current final year student at Nanyang Technological University, Singapore.
-                        I thrive on building relationships, and fostering inclusive environments where individuals
-                        feel valued and empowered. I aim to contribute towards improving the user experience,
-                        changing the way we go about our daily lives.
-                    </p>
-                    <div class="about-links">
-                        <a href="./assets/resume/Resume_RyanLimJunLe.pdf" class="resume-btn" download>My Resume</a>
-                        <a href="https://www.linkedin.com/in/ryan-lim-229b48265/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                            <ion-icon name="logo-linkedin"></ion-icon>
-                        </a>
-                        <a href="https://www.github.com/roolimmm" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                            <ion-icon name="logo-github"></ion-icon>
-                        </a>
-                        <a href="mailto:roolim2002@gmail.com" class="social-link" aria-label="Email">
-                            <ion-icon name="mail-outline"></ion-icon>
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- What I Do -->
-            <section class="service">
-                <h2 class="h2 service-title">What I Do</h2>
-                <ul class="service-list">
-                    <li class="service-item">
-                        <a href="#portfolio/ui-ux-design" class="service-link">
-                            <ion-icon name="layers-outline" class="service-icon"></ion-icon>
-                            <h3 class="service-item-title">UI/UX Design</h3>
-                        </a>
-                    </li>
-                    <li class="service-item">
-                        <a href="#portfolio/product-design" class="service-link">
-                            <ion-icon name="pencil-outline" class="service-icon"></ion-icon>
-                            <h3 class="service-item-title">Product Design</h3>
-                        </a>
-                    </li>
-                    <li class="service-item">
-                        <a href="#portfolio/software-development" class="service-link">
-                            <ion-icon name="code-slash-outline" class="service-icon"></ion-icon>
-                            <h3 class="service-item-title">Software Development</h3>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-        </article>
-
         <!-- Portfolio Page -->
-        <article class="portfolio" id="portfolio" data-page="portfolio" hidden>
+        <article class="portfolio active" id="portfolio" data-page="portfolio">
+            <header class="portfolio-intro">
+                <h2 class="intro-heading">
+                    Aspiring product designer<br>
+                    with an interest in<br>
+                    <span>building for public good.</span>
+                </h2>
+            </header>
+
             <header class="portfolio-header">
-                <h2 class="h2 article-title" data-portfolio-title>Portfolio</h2>
+                <h2 class="selected-work-title" data-portfolio-title>Selected Work</h2>
                 <a href="#portfolio" class="view-all-projects" hidden>
                     <ion-icon name="arrow-back-outline"></ion-icon>
                     View all projects
@@ -103,9 +56,9 @@
                                 <div class="project-item-icon-box">
                                     <ion-icon name="eye-outline"></ion-icon>
                                 </div>
-                                <img src="./assets/images/razor_titlepg.png" alt="Razor Theatres">
+                                <img src="./assets/images/razor_titlepg.png" alt="RaZor Theatres">
                             </figure>
-                            <h3 class="project-title">Razor Theatres</h3>
+                            <h3 class="project-title">RaZor Theatres</h3>
                             <p class="project-category">Web Design and Development</p>
                         </a>
                     </li>
@@ -177,6 +130,61 @@
                             </figure>
                             <h3 class="project-title">OutBreak</h3>
                             <p class="project-category">Unity Game Development</p>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- About Page -->
+        <article class="about" id="about" data-page="about" hidden>
+            <section class="about-section">
+                <div class="about-profile">
+                    <img src="./assets/images/dp.png" alt="Ryan Lim" class="profile-image">
+                </div>
+                <div class="about-content">
+                    <h2 class="h2 article-title">About Me</h2>
+                    <p>
+                        Hello! I'm a current final year student at Nanyang Technological University, Singapore.
+                        I thrive on building relationships, and fostering inclusive environments where individuals
+                        feel valued and empowered. I aim to contribute towards improving the user experience,
+                        changing the way we go about our daily lives.
+                    </p>
+                    <div class="about-links">
+                        <a href="./assets/resume/Resume_RyanLimJunLe.pdf" class="resume-btn" download>My Resume</a>
+                        <a href="https://www.linkedin.com/in/ryan-lim-229b48265/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <ion-icon name="logo-linkedin"></ion-icon>
+                        </a>
+                        <a href="https://www.github.com/roolimmm" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <ion-icon name="logo-github"></ion-icon>
+                        </a>
+                        <a href="mailto:roolim2002@gmail.com" class="social-link" aria-label="Email">
+                            <ion-icon name="mail-outline"></ion-icon>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What I Do -->
+            <section class="service">
+                <h2 class="h2 service-title">What I Do</h2>
+                <ul class="service-list">
+                    <li class="service-item">
+                        <a href="#portfolio/ui-ux-design" class="service-link">
+                            <ion-icon name="layers-outline" class="service-icon"></ion-icon>
+                            <h3 class="service-item-title">UI/UX Design</h3>
+                        </a>
+                    </li>
+                    <li class="service-item">
+                        <a href="#portfolio/product-design" class="service-link">
+                            <ion-icon name="pencil-outline" class="service-icon"></ion-icon>
+                            <h3 class="service-item-title">Product Design</h3>
+                        </a>
+                    </li>
+                    <li class="service-item">
+                        <a href="#portfolio/software-development" class="service-link">
+                            <ion-icon name="code-slash-outline" class="service-icon"></ion-icon>
+                            <h3 class="service-item-title">Software Development</h3>
                         </a>
                     </li>
                 </ul>

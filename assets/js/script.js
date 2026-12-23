@@ -1,3 +1,4 @@
+
 "use strict";
 
 // Page Navigation
@@ -7,6 +8,7 @@ const pages = document.querySelectorAll("[data-page]");
 // Portfolio Categories
 const projectItems = document.querySelectorAll(".project-item");
 const portfolioTitle = document.querySelector("[data-portfolio-title]");
+const portfolioIntro = document.querySelector(".portfolio-intro");
 const viewAllProjects = document.querySelector(".view-all-projects");
 
 const categoryTitles = {
@@ -20,7 +22,7 @@ let currentPage = "";
 // Display Selected Page
 function showPage(pageName) {
     const validPage = Array.from(pages).some(page => page.dataset.page === pageName);
-    if (!validPage) pageName = "about";
+    if (!validPage) pageName = "portfolio";
 
     pages.forEach(page => {
         const isActive = page.dataset.page === pageName;
@@ -44,8 +46,9 @@ function showProjects(category) {
 
     portfolioTitle.textContent = validCategory
         ? categoryTitles[selectedCategory]
-        : "Portfolio";
+        : "Selected Work";
 
+    portfolioIntro.hidden = validCategory;
     viewAllProjects.hidden = !validCategory;
 
     projectItems.forEach(item => {
@@ -56,12 +59,12 @@ function showProjects(category) {
 
 // Handle URL Navigation
 function updatePage() {
-    const hash = window.location.hash.slice(1) || "about";
+    const hash = window.location.hash.slice(1) || "portfolio";
     const [requestedPage, category] = hash.split("/");
 
     const pageName = Array.from(pages).some(page => page.dataset.page === requestedPage)
         ? requestedPage
-        : "about";
+        : "portfolio";
 
     const pageChanged = currentPage !== pageName;
 
